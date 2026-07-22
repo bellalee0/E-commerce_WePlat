@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: WePlat_Ecommerce
+  config:
+    import: optional:file:.env[.properties]
+  jpa:
+    open-in-view: false
+  swagger-ui:
+    tags-sorter: none
+    operations-sorter: none
+jwt:
+  secret:
+    key: ${JWT_SECRET_KEY}
