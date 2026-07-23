@@ -1,6 +1,6 @@
 package com.example.weplat.common.responses;
 
-import com.example.burnchuck.common.enums.SuccessMessage;
+import com.example.weplat.common.enums.SuccessMessage;
 import java.time.LocalDateTime;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
