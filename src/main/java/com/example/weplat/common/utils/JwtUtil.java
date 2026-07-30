@@ -1,4 +1,4 @@
-package com.example.weplat.common.jwt;
+package com.example.weplat.common.utils;
 
 import com.example.weplat.common.enums.UserRole;
 import io.jsonwebtoken.Claims;

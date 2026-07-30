@@ -5,6 +5,7 @@ import com.example.weplat.common.enums.UserRole;
 import com.example.weplat.common.exception.CustomException;
 import com.example.weplat.common.response.AuthUser;
 import com.example.weplat.common.response.CommonResponse;
+import com.example.weplat.common.utils.JwtUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
