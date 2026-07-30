@@ -1,4 +1,4 @@
-package com.example.weplat.common.utils;
+package com.example.weplat.common.jwt;
 
 import com.example.weplat.common.enums.UserRole;
 import io.jsonwebtoken.Claims;
@@ -43,6 +43,7 @@ public class JwtUtil {
 
     // 토큰 생성
     public String generateAccessToken(Long id, String email, String nickname, UserRole userRole) {
+
         Date now = new Date();
 
         return BEARER_PREFIX + Jwts.builder()
@@ -58,6 +59,7 @@ public class JwtUtil {
 
     // Refresh 토큰 생성 (1주 뒤 만료)
     public String generateRefreshToken(Long userId) {
+
         Date now = new Date();
 
         return BEARER_PREFIX + Jwts.builder()

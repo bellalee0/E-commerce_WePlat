@@ -1,7 +1,7 @@
 package com.example.weplat.common.jwt;
 
 import com.example.weplat.common.enums.ErrorCode;
-import com.example.weplat.common.responses.CommonResponse;
+import com.example.weplat.common.response.CommonResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

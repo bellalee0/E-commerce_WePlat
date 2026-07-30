@@ -1,12 +1,10 @@
-package com.example.weplat.common.filter;
+package com.example.weplat.common.jwt;
 
 import com.example.weplat.common.enums.ErrorCode;
 import com.example.weplat.common.enums.UserRole;
 import com.example.weplat.common.exception.CustomException;
-import com.example.weplat.common.jwt.JwtAuthenticationToken;
-import com.example.weplat.common.responses.AuthUser;
-import com.example.weplat.common.responses.CommonResponse;
-import com.example.weplat.common.utils.JwtUtil;
+import com.example.weplat.common.response.AuthUser;
+import com.example.weplat.common.response.CommonResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -1,6 +1,6 @@
 package com.example.weplat.common.jwt;
 
-import com.example.weplat.common.responses.AuthUser;
+import com.example.weplat.common.response.AuthUser;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 
 public class JwtAuthenticationToken extends AbstractAuthenticationToken {

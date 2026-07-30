@@ -1,4 +1,4 @@
-package com.example.weplat.common.responses;
+package com.example.weplat.common.response;
 
 import com.example.weplat.common.enums.UserRole;
 import java.util.Collection;

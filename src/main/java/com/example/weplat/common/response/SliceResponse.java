@@ -1,4 +1,4 @@
-package com.example.weplat.common.responses;
+package com.example.weplat.common.response;
 
 import java.util.List;
 import lombok.Getter;

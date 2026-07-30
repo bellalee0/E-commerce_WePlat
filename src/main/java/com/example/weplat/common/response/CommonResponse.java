@@ -1,4 +1,4 @@
-package com.example.weplat.common.responses;
+package com.example.weplat.common.response;
 
 import com.example.weplat.common.enums.SuccessMessage;
 import java.time.LocalDateTime;
@@ -7,7 +7,7 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public class CommonResponse<T>{
+public class CommonResponse<T> {
 
     private final boolean success;
     private final String message;

@@ -1,7 +1,7 @@
 package com.example.weplat.common.exception;
 
 import com.example.weplat.common.enums.ErrorCode;
-import com.example.weplat.common.responses.CommonResponse;
+import com.example.weplat.common.response.CommonResponse;
 import jakarta.servlet.ServletException;
 import java.util.concurrent.TimeoutException;
 import lombok.extern.slf4j.Slf4j;

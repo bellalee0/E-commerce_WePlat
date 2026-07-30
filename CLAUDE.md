@@ -8,10 +8,9 @@
 2. [명명 규칙](#명명-규칙)
 3. [로직 작성 규칙](#로직-작성-규칙)
 4. [테스트 코드 작성 규칙](#테스트-코드-작성-규칙)
-5. [Lombok 사용 규칙](#lombok-사용-규칙)
-6. [Git 브랜치 전략](#git-브랜치-전략)
-7. [Git 커밋 메시지 컨벤션](#git-커밋-메시지-컨벤션)
-8. [Pull Request 규칙](#pull-request-규칙)
+5. [Git 브랜치 전략](#git-브랜치-전략)
+6. [Git 커밋 메시지 컨벤션](#git-커밋-메시지-컨벤션)
+7. [Pull Request 규칙](#pull-request-규칙)
 
 ---
 
@@ -21,7 +20,7 @@
 
 여러 도메인에서 공통으로 사용하는 요소를 모아둔다.
 
-- `entity` : 공통 엔티티 (BaseEntity 등)
+- `entity` : 전체 엔티티
 - `security` : 인증/인가 설정 및 필터
 - `exception` : 공통 예외, 예외 코드, 전역 예외 핸들러
 - `response` : 공통 응답 객체
@@ -35,13 +34,13 @@
 - `service`
 - `repository`
 - `dto`
-- `entity` (도메인 전용 엔티티가 필요한 경우)
 
 ```plain text
 com.weplat
 ├── common
 │   ├── entity
 │   ├── security
+│   ├── jwt
 │   ├── exception
 │   └── config
 └── domain
@@ -49,8 +48,7 @@ com.weplat
     │   ├── controller
     │   ├── service
     │   ├── repository
-    │   ├── dto
-    │   └── entity
+    │   └── dto
     ├── auth
     │   ├── controller
     │   ├── service
@@ -60,8 +58,7 @@ com.weplat
         ├── controller
         ├── service
         ├── repository
-        ├── dto
-        └── entity
+        └── dto
 ```
 
 새 도메인을 추가할 때는 위 하위 구조(controller/service/repository/dto)를 그대로 따른다.
@@ -175,6 +172,7 @@ public ResponseEntity<CommonResponse<UserCreateResponse>> createUser(@Valid @Req
 ### 3. 주석
 
 - 메서드/클래스 전체에 대한 설명: `/** */` 사용
+- 기타 설명: `//` 사용 (단, 로직의 동작 순서 등은 작성 X)
 
 ```java
 /**

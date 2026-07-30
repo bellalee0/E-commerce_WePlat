@@ -1,6 +1,6 @@
 package com.example.weplat.common.config;
 
-import com.example.weplat.common.filter.JwtFilter;
+import com.example.weplat.common.jwt.JwtFilter;
 import com.example.weplat.common.jwt.JwtAccessDeniedHandler;
 import com.example.weplat.common.jwt.JwtAuthenticationEntryPoint;
 import java.util.List;
@@ -30,7 +30,7 @@ public class SecurityConfig {
     private final JwtAuthenticationEntryPoint authenticationEntryPoint;
     private final JwtAccessDeniedHandler accessDeniedHandler;
 
-    @Value("${cors.allowed-origins}")
+    @Value("${CORS_ALLOWED_ORIGINS}")
     private List<String> allowedOrigins;
 
     @Bean
