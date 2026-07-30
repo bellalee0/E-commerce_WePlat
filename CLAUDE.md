@@ -38,7 +38,7 @@
 - `entity` (도메인 전용 엔티티가 필요한 경우)
 
 ```plain text
-com.wiplat
+com.weplat
 ├── common
 │   ├── entity
 │   ├── security
