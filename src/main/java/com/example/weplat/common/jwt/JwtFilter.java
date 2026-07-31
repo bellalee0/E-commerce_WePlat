@@ -37,7 +37,7 @@ public class JwtFilter extends OncePerRequestFilter {
         if (cookies != null) {
             for(Cookie cookie : cookies) {
                 if("accessToken".equals(cookie.getName())) {
-                    jwt= cookie.getValue().substring(7);
+                    jwt= cookie.getValue();
                     break;
                 }
             }

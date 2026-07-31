@@ -22,7 +22,6 @@ public class JwtUtil {
 
     private static final long ACCESS_TOKEN_TIME = 60 * 60 * 1000L; // 1시간
     private static final long REFRESH_TOKEN_TIME = 7 * 24 * 60 * 60 * 1000L; // 1주
-    public static final String BEARER_PREFIX = "Bearer ";
     public static final String TOKEN_TYPE_ACCESS = "access";
     public static final String TOKEN_TYPE_REFRESH = "refresh";
 
@@ -48,7 +47,7 @@ public class JwtUtil {
 
         Date now = new Date();
 
-        return BEARER_PREFIX + Jwts.builder()
+        return Jwts.builder()
             .claim("type", TOKEN_TYPE_ACCESS)
             .claim("id", id)
             .claim("email", email)
@@ -66,7 +65,7 @@ public class JwtUtil {
 
         Date now = new Date();
 
-        return BEARER_PREFIX + Jwts.builder()
+        return Jwts.builder()
             .issuedAt(now)
             .claim("type", TOKEN_TYPE_REFRESH)
             .claim("id", userId)
