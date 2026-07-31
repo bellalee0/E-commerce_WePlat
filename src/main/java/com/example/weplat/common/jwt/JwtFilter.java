@@ -80,11 +80,11 @@ public class JwtFilter extends OncePerRequestFilter {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding("UTF-8");
 
-        CommonResponse commonResponse = CommonResponse.exception(e.getErrorCode().getMessage());
+        CommonResponse<Void> commonResponse = CommonResponse.exception(e.getErrorCode().getMessage());
         writeErrorResponse(response, commonResponse);
     }
 
-    private void writeErrorResponse(HttpServletResponse response, CommonResponse body) throws IOException {
+    private void writeErrorResponse(HttpServletResponse response, CommonResponse<Void> body) throws IOException {
 
         String json = objectMapper.writeValueAsString(body);
 
