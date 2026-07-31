@@ -41,7 +41,9 @@ public class JwtUtil {
             .build();
     }
 
-    // 토큰 생성
+    /**
+     * 토큰 생성
+     */
     public String generateAccessToken(Long id, String email, String nickname, UserRole userRole) {
 
         Date now = new Date();
@@ -57,7 +59,9 @@ public class JwtUtil {
             .compact();
     }
 
-    // Refresh 토큰 생성 (1주 뒤 만료)
+    /**
+     * Refresh 토큰 생성 (1주 뒤 만료)
+     */
     public String generateRefreshToken(Long userId) {
 
         Date now = new Date();
@@ -71,7 +75,9 @@ public class JwtUtil {
             .compact();
     }
 
-    // 토큰 검증
+    /**
+     * 토큰 검증
+     */
     public boolean validateToken(String token) {
 
         if (token == null || token.isBlank()) {
@@ -86,7 +92,7 @@ public class JwtUtil {
         }
     }
 
-    public boolean isExpired(String token){
+    public boolean isExpired(String token) {
 
         try {
             Date expDate = extractAllClaims(token).getExpiration();
@@ -114,7 +120,9 @@ public class JwtUtil {
         return ObjectUtils.nullSafeEquals(type, TOKEN_TYPE_REFRESH);
     }
 
-    // 토큰 복호화
+    /**
+     * 토큰 복호화
+     */
     private Claims extractAllClaims(String token) {
         return parser.parseSignedClaims(token).getPayload();
     }

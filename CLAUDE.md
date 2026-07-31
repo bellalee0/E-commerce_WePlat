@@ -21,10 +21,13 @@
 여러 도메인에서 공통으로 사용하는 요소를 모아둔다.
 
 - `entity` : 전체 엔티티
-- `security` : 인증/인가 설정 및 필터
+- `jwt` : 인증/인가 설정 및 필터
 - `exception` : 공통 예외, 예외 코드, 전역 예외 핸들러
 - `response` : 공통 응답 객체
+- `utils` : 프로젝트 내에서 사용할 자체 메서드
 - `config` : 설정 클래스
+- `enums` : 프로젝트 전역에서 사용하는 enum 관리
+- `constants` : 프로젝트 전역에서 사용하는 상수 관리
 
 ### domain
 
@@ -39,9 +42,12 @@
 com.weplat
 ├── common
 │   ├── entity
-│   ├── security
 │   ├── jwt
 │   ├── exception
+│   ├── utils
+│   ├── response
+│   ├── enums
+│   ├── constants
 │   └── config
 └── domain
     ├── user

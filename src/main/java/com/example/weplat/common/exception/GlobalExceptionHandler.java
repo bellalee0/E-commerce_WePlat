@@ -19,7 +19,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @Slf4j(topic = "GlobalExceptionHandler")
 public class GlobalExceptionHandler {
 
-    // 커스텀 예외 처리
+    /**
+     * 커스텀 예외 처리
+     */
     @ExceptionHandler(CustomException.class)
     public ResponseEntity<CommonResponse<Void>> customException(CustomException e) {
 
@@ -32,7 +34,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(errorCode.getStatus()).body(response);
     }
 
-    // Valid 검증 예외 처리
+    /**
+     * Valid 검증 예외 처리
+     */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<CommonResponse<Void>> methodArgumentNotValidException(MethodArgumentNotValidException e) {
 
@@ -45,7 +49,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    // HTTP 요청 본문(Body)을 자바 객체로 변환하는 과정이 실패했을 때(ex: JSON 파싱 오류, 요청 본문 누락)
+    /**
+     * HTTP 요청 본문(Body)을 자바 객체로 변환하는 과정이 실패했을 때(ex: JSON 파싱 오류, 요청 본문 누락)
+     */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<CommonResponse<Void>> httpMessageNotReadableException(HttpMessageNotReadableException e) {
 
@@ -56,7 +62,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    // 지원하지 않는 HTTP 메서드로 요청했을 때
+    /**
+     * 지원하지 않는 HTTP 메서드로 요청했을 때
+     */
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<CommonResponse<Void>> httpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException e) {
 
@@ -67,7 +75,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(response);
     }
 
-    // 요청 데이터의 타입과 실제 매개변수의 타입이 일치하지 않을 때
+    /**
+     * 요청 데이터의 타입과 실제 매개변수의 타입이 일치하지 않을 때
+     */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<CommonResponse<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
 
@@ -79,7 +89,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    // ServletException을 상속받는 모든 예외 처리(요청 형식이 잘못되었을 때)
+    /**
+     * ServletException을 상속받는 모든 예외 처리(요청 형식이 잘못되었을 때)
+     */
     @ExceptionHandler(ServletException.class)
     public ResponseEntity<CommonResponse<Void>> exception(ServletException e) {
 
@@ -90,7 +102,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    // 외부 시스템 / 비동기 처리 시 Timeout 되었을 때
+    /**
+     * 외부 시스템 / 비동기 처리 시 Timeout 되었을 때
+     */
     @ExceptionHandler(TimeoutException.class)
     public ResponseEntity<CommonResponse<Void>> handleTimeout(TimeoutException e) {
 
@@ -101,7 +115,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.GATEWAY_TIMEOUT).body(response);
     }
 
-    // 외부 API 호출 실패
+    /**
+     * 외부 API 호출 실패
+     */
     @ExceptionHandler(HttpClientErrorException.class)
     public ResponseEntity<CommonResponse<Void>> handleHttpClientError(HttpClientErrorException e) {
 
@@ -112,7 +128,9 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(response);
     }
 
-    // RuntimeException을 상속받는 모든 예외 처리
+    /**
+     * RuntimeException을 상속받는 모든 예외 처리
+     */
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<CommonResponse<Void>> handleRuntimeException(RuntimeException e) {
 
