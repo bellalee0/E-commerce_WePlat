@@ -28,5 +28,4 @@ public class CommonResponse<T> {
     public static CommonResponse<Void> exception(String errorMessage) {
         return new CommonResponse<>(false, errorMessage, null, LocalDateTime.now());
     }
-
 }
