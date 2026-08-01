@@ -1,6 +1,7 @@
 package com.example.weplat.common.utils;
 
 import com.example.weplat.common.enums.UserRole;
+import com.example.weplat.common.response.AuthUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
@@ -113,28 +114,26 @@ public class JwtUtil {
         return remainDays < 2;
     }
 
-    public boolean isRefreshToken(String token) {
-
-        String type = extractAllClaims(token).get("type", String.class);
-        return ObjectUtils.nullSafeEquals(type, TOKEN_TYPE_REFRESH);
-    }
-
     /**
      * 토큰 복호화
      */
-    private Claims extractAllClaims(String token) {
+    public Claims extractAllClaims(String token) {
         return parser.parseSignedClaims(token).getPayload();
     }
 
-    public Long extractId(String token) {
-        return extractAllClaims(token).get("id", Long.class);
+    public boolean isRefreshToken(Claims claims) {
+
+        String type = claims.get("type", String.class);
+        return ObjectUtils.nullSafeEquals(type, TOKEN_TYPE_REFRESH);
     }
 
-    public String extractEmail(String token) {
-        return extractAllClaims(token).get("email", String.class);
-    }
+    public AuthUser extractAuthUser(Claims claims) {
 
-    public String extractRole(String token) {
-        return extractAllClaims(token).get("role", String.class);
+        Long userId = claims.get("id", Long.class);
+        String email = claims.get("email", String.class);
+        String role = claims.get("role", String.class);
+        UserRole userRole = UserRole.from(role);
+
+        return new AuthUser(userId, email, userRole);
     }
 }

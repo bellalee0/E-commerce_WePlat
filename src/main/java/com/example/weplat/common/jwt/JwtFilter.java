@@ -1,12 +1,13 @@
 package com.example.weplat.common.jwt;
 
 import com.example.weplat.common.enums.ErrorCode;
-import com.example.weplat.common.enums.UserRole;
 import com.example.weplat.common.exception.CustomException;
 import com.example.weplat.common.response.AuthUser;
 import com.example.weplat.common.response.CommonResponse;
 import com.example.weplat.common.utils.JwtUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -43,30 +44,25 @@ public class JwtFilter extends OncePerRequestFilter {
             }
         }
 
-        // 토큰이 없는 경우 처리
-        if (jwt == null) {
+        if (jwt == null || jwt.isBlank()) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        if (!jwtUtil.validateToken(jwt)) {
+        Claims claims;
+        try {
+            claims = jwtUtil.extractAllClaims(jwt);
+        } catch (JwtException | IllegalArgumentException e) {
             handleCustomException(response, new CustomException(ErrorCode.INVALID_TOKEN));
             return;
         }
 
-        // refresh 토큰으로 접근하는 경우
-        if (jwtUtil.isRefreshToken(jwt)) {
+        if (jwtUtil.isRefreshToken(claims)) {
             handleCustomException(response, new CustomException(ErrorCode.INVALID_TOKEN));
             return;
         }
 
-        // 토큰 저장
-        Long userId = jwtUtil.extractId(jwt);
-        String email = jwtUtil.extractEmail(jwt);
-        String roleString = jwtUtil.extractRole(jwt);
-        UserRole userRole = UserRole.from(roleString);
-
-        AuthUser authUser = new AuthUser(userId, email, userRole);
+        AuthUser authUser = jwtUtil.extractAuthUser(claims);
         JwtAuthenticationToken authenticationToken = new JwtAuthenticationToken(authUser);
         SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 
